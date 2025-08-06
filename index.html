@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD de Registro de Personas</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<!-- Firebase App ( Firebase SDK) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<!-- Firebase Firestore -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!--Configuracion de Firebase dada por el mismo-->
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyAo5di-A8RgYCjxAiMITXesUG0y78gVeCo",
+        authDomain: "crud-alumnos-intec.firebaseapp.com",
+        projectId: "crud-alumnos-intec",
+        storageBucket: "crud-alumnos-intec.firebasestorage.app",
+        messagingSenderId: "1006218168237",
+        appId: "1:1006218168237:web:df5486dece7171d7884324",
+        measurementId: "G-0KTR6N87GG"
+    };
+
+    //instancia de base de datos
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+</script>
+
+<body>
+    <!--Formulario para ingresar personas-->
+    <div class="crud-container">
+        <h1>Ingrese un nuevo Alumno</h1>
+
+        <form id="crud-form" class="formulario">
+
+            <div class="form-row">
+                <label for="img">Ingrese su foto:</label>
+                <input type="file" id="img" name="img" accept="image/*" style="display: block;">
+                <div id="img-preview" style="margin-top: 10px;"></div>
+            </div>
+
+            <div class="form-row">
+                <label for="names">Nombre y Apellido:</label>
+                <input type="text" id="names" name="names" placeholder="Ingresa tu nombre y apellido aquí">
+            </div>
+
+            <div class="form-row">
+                <label for="age">Edad:</label>
+                <input type="number" id="age" name="age" placeholder="Ingresa su edad">
+            </div>
+
+            <div class="form-row">
+                <label for="grade">Curso:</label>
+                <select id="grade" name="grade">
+                    <option value="7mo">7mo</option>
+                    <option value="8vo">8vo</option>
+                    <option value="9no">9no</option>
+                    <option value="Decimo">Decimo</option>
+                    <option value="11vo de Diseño Gráfico">11vo de Diseño Gráfico</option>
+                    <option value="11vo de Informática">11vo de Informática</option>
+                    <option value="11vo de Contaduria y Finanzas">11vo de Contaduria y Finanzas</option>
+                    <option value="12vo de Diseño Gráfico">12vo de Diseño Gráfico</option>
+                    <option value="12vo de Informática">12vo de Informática</option>
+                    <option value="12vo de Contaduria y Finanzas">12vo de Contaduria y Finanzas</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="sec">Seccion:</label>
+                <select id="sec" name="sec">
+                    <option value="unica">Unica</option>
+                    <option value="a">"A"</option>
+                    <option value="b">"B"</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="mail">Ingrese su correo electronico:</label>
+                <input type="email" id="mail" name="mail" placeholder="Ingresa su correo electronico">
+            </div>
+
+            <div class="form-row">
+                <label for="gpa">Ingrese su promedio:</label>
+                <input type="text" id="gpa" name="gpa" placeholder="Ingresa su promedio">
+            </div>
+
+
+            <div class="form-row" style="justify-content: center;">
+                <button type="submit"><i class="fas fa-save"></i> Guardar</button>
+                <button id="cancel" type="button"><i class="fas fa-ban"></i> Cancelar</button>
+            </div>
+        </form>
+
+
+        <!--Tabla-->
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user"></i></th>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Curso</th>
+                    <th>Seccion</th>
+                    <th>Correo Electronico</th>
+                    <th>Promedio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="table-data-alumnos">
+                <!-- En esta parte se mostraran los datos-->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>
